@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ccqid68e0co1o"]
+
+[ext_resource type="Texture2D" uid="uid://dx5lelctkfgap" path="res://Assets/kenney_roguelike-rpg-pack/Spritesheet/roguelikeSheet_transparent.png" id="1_n2bpv"]
+[ext_resource type="Script" uid="uid://deqg21yoop3ai" path="res://scripts/PowerCore.cs" id="1_rrxu0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrxu0"]
+atlas = ExtResource("1_n2bpv")
+region = Rect2(884, 510, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mctq8"]
+atlas = ExtResource("1_n2bpv")
+region = Rect2(901, 510, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6vmey"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_rrxu0")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_mctq8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y5q5i"]
+radius = 3.0
+
+[node name="Area2D" type="Area2D" unique_id=1346655824]
+script = ExtResource("1_rrxu0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=716313650]
+sprite_frames = SubResource("SpriteFrames_6vmey")
+autoplay = "default"
+frame_progress = 0.36965367
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1742727764]
+shape = SubResource("CircleShape2D_y5q5i")

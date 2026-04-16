@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://drdwr5mmxes3t"]
+
+[ext_resource type="Texture2D" uid="uid://duykjbl3sauqv" path="res://Assets/SaveSlotButton.tres" id="1_4hgr7"]
+[ext_resource type="FontFile" uid="uid://c73dml8nm4s6n" path="res://Assets/HiroMisakeJapaneseGraffiti-5yG0a.otf" id="1_076r5"]
+
+[node name="SaveSlotButton" type="TextureButton" unique_id=1399406573]
+process_mode = 3
+custom_minimum_size = Vector2(300, 60)
+offset_right = 300.0
+offset_bottom = 60.0
+texture_normal = ExtResource("1_4hgr7")
+texture_pressed = ExtResource("1_4hgr7")
+texture_hover = ExtResource("1_4hgr7")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="." unique_id=561766860]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -8.5
+offset_right = 64.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_076r5")
+text = "Save Slot Name"

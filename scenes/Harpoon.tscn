@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cyk1vnjenvmab"]
+
+[ext_resource type="Texture2D" uid="uid://cf8dlgasgqfpw" path="res://Assets/kenney_tiny-dungeon/Tiles/tile_0131.png" id="1_q7e8b"]
+[ext_resource type="Script" uid="uid://dhgbxgnuac1k7" path="res://scripts/Harpoon.cs" id="1_wi31w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wi31w"]
+size = Vector2(10, 2)
+
+[node name="Harpoon" type="Area2D" unique_id=38580432]
+z_index = 1
+collision_layer = 4
+collision_mask = 10
+script = ExtResource("1_wi31w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=786216343]
+shape = SubResource("RectangleShape2D_wi31w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=943758295]
+position = Vector2(-3.46452e-07, 9.603472e-07)
+rotation = 1.5707964
+scale = Vector2(0.36679065, 0.7569515)
+texture = ExtResource("1_q7e8b")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1397542840]
+rect = Rect2(-5, -1, 10, 2)

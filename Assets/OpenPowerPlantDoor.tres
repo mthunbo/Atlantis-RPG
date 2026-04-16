@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://b5nieofcjmewf"]
+
+[ext_resource type="Texture2D" uid="uid://dx5lelctkfgap" path="res://Assets/kenney_roguelike-rpg-pack/Spritesheet/roguelikeSheet_transparent.png" id="1_i0lfp"]
+
+[resource]
+atlas = ExtResource("1_i0lfp")
+region = Rect2(584, 137, 22, 15)

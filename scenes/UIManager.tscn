@@ -1,0 +1,694 @@
+[gd_scene format=3 uid="uid://iu8rn8rxqano"]
+
+[ext_resource type="Script" uid="uid://l53ip6a5mv0r" path="res://scripts/UIManager.cs" id="1_lfidk"]
+[ext_resource type="FontFile" uid="uid://c73dml8nm4s6n" path="res://Assets/HiroMisakeJapaneseGraffiti-5yG0a.otf" id="2_2xu6a"]
+[ext_resource type="PackedScene" uid="uid://drdwr5mmxes3t" path="res://scenes/SaveSlotButton.tscn" id="2_cglhi"]
+[ext_resource type="Texture2D" uid="uid://b6x0vlas7pbp" path="res://Assets/Atlantis.jpg" id="3_lbga2"]
+[ext_resource type="Texture2D" uid="uid://bxqpgg4rqspbt" path="res://Assets/Button.tres" id="3_v3wst"]
+[ext_resource type="Texture2D" uid="uid://d786ag364iqi" path="res://Assets/HealthIcon.tres" id="4_0jfsd"]
+[ext_resource type="Texture2D" uid="uid://dqbv6mpnis1ai" path="res://Assets/Sword.tres" id="4_gdx5x"]
+[ext_resource type="Texture2D" uid="uid://dik3fd370u3pa" path="res://Assets/Armor.tres" id="5_0jfsd"]
+[ext_resource type="Texture2D" uid="uid://cqfvu0oj1gsy0" path="res://Assets/HealthBG.tres" id="5_ldkns"]
+[ext_resource type="Texture2D" uid="uid://dl5oosi6hw7xk" path="res://Assets/HealthBar.tres" id="6_6fbpb"]
+[ext_resource type="Texture2D" uid="uid://cexnqp38h4du5" path="res://Assets/Gold.tres" id="6_xyx7x"]
+[ext_resource type="Texture2D" uid="uid://b8b85xlfhxsjg" path="res://Assets/Quest.tres" id="8_xyx7x"]
+[ext_resource type="Texture2D" uid="uid://dkarb2n86f103" path="res://Assets/WorkshopBG.tres" id="11_uvlts"]
+[ext_resource type="Texture2D" uid="uid://7242o7x5aqvh" path="res://Assets/UpgradeButton.tres" id="12_ihlc0"]
+[ext_resource type="StyleBox" uid="uid://iekbmcniip52" path="res://Assets/UpgradeButtons.tres" id="13_4rc17"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4rc17"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+texture = ExtResource("12_ihlc0")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[node name="UIManager" type="CanvasLayer" unique_id=2007226423 node_paths=PackedStringArray("StartMenu", "HUD", "PauseMenu", "HealthBar", "GoldValueLabel", "WeaponValueLabel", "ArmorValueLabel", "QuestTitleLabel", "QuestDescLabel", "StartButtonLabel", "ExitButtonLabel", "ResumeButtonLabel", "PauseExitButtonLabel", "WorkbenchUI", "W_WeaponLevel", "W_WeaponCost", "W_ArmorLevel", "W_ArmorCost", "WeaponUpgradeButton", "ArmorUpgradeButton", "CloseButton", "PowerPlantUI", "PowerPlantMessageLabel", "SaveLoadPanel", "SlotListContainer", "MenuTitleLabel")]
+process_mode = 3
+script = ExtResource("1_lfidk")
+StartMenu = NodePath("StartMenu")
+HUD = NodePath("HUD")
+PauseMenu = NodePath("PauseMenu")
+HealthBar = NodePath("HUD/MarginContainer/MainHeader/TopLeft/HealthContainer/HealthBar")
+GoldValueLabel = NodePath("HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Gold/Value")
+WeaponValueLabel = NodePath("HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Weapon/Value")
+ArmorValueLabel = NodePath("HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Armor/Value")
+QuestTitleLabel = NodePath("HUD/MarginContainer/MainHeader/TopRight/HBoxContainer/QuestTitle")
+QuestDescLabel = NodePath("HUD/MarginContainer/MainHeader/TopRight/QuestDescLabel")
+StartButtonLabel = NodePath("StartMenu/CenterContainer/VBoxContainer/StartButton/Label")
+ExitButtonLabel = NodePath("StartMenu/CenterContainer/VBoxContainer/ExitButton/Label")
+ResumeButtonLabel = NodePath("PauseMenu/CenterContainer/VBoxContainer/ResumeButton/Label")
+PauseExitButtonLabel = NodePath("PauseMenu/CenterContainer/VBoxContainer/ExitButton/Label")
+WorkbenchUI = NodePath("Workbench")
+W_WeaponLevel = NodePath("Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow/Details/Level")
+W_WeaponCost = NodePath("Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow/Details/Cost")
+W_ArmorLevel = NodePath("Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow/Details/Level")
+W_ArmorCost = NodePath("Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow/Details/Cost")
+WeaponUpgradeButton = NodePath("Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow/UpgradeButton")
+ArmorUpgradeButton = NodePath("Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow/UpgradeButton")
+CloseButton = NodePath("Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ExitButton")
+PowerPlantUI = NodePath("PowerPlant")
+PowerPlantMessageLabel = NodePath("PowerPlant/CenterContainer/PanelBackground/MarginContainer/MainLayout/Label")
+SaveLoadPanel = NodePath("LoadMenu")
+SaveSlotButtonPrefab = ExtResource("2_cglhi")
+SlotListContainer = NodePath("LoadMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer")
+MenuTitleLabel = NodePath("LoadMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Title")
+
+[node name="StartMenu" type="Control" parent="." unique_id=1438070792]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="StartMenu" unique_id=718952155]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_lbga2")
+expand_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="StartMenu" unique_id=1451707708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StartMenu/CenterContainer" unique_id=405485580]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="GameTitle" type="Label" parent="StartMenu/CenterContainer/VBoxContainer" unique_id=1394801001]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 100
+text = "Atlantis 
+"
+horizontal_alignment = 1
+
+[node name="StartButton" type="TextureButton" parent="StartMenu/CenterContainer/VBoxContainer" unique_id=1119144635]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_v3wst")
+
+[node name="Label" type="Label" parent="StartMenu/CenterContainer/VBoxContainer/StartButton" unique_id=659562332]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+text = "Start Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoadButton" type="TextureButton" parent="StartMenu/CenterContainer/VBoxContainer" unique_id=1976631708]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_v3wst")
+
+[node name="Label" type="Label" parent="StartMenu/CenterContainer/VBoxContainer/LoadButton" unique_id=660493780]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+text = "Load Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="TextureButton" parent="StartMenu/CenterContainer/VBoxContainer" unique_id=214811970]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_v3wst")
+
+[node name="Label" type="Label" parent="StartMenu/CenterContainer/VBoxContainer/ExitButton" unique_id=850443584]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+text = "Exit Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUD" type="Control" parent="." unique_id=1728309437]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=511286850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MainHeader" type="HBoxContainer" parent="HUD/MarginContainer" unique_id=182833386]
+layout_mode = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="HUD/MarginContainer/MainHeader" unique_id=137169587]
+layout_mode = 2
+
+[node name="HealthContainer" type="HBoxContainer" parent="HUD/MarginContainer/MainHeader/TopLeft" unique_id=1385465156]
+layout_mode = 2
+
+[node name="HealthIcon" type="TextureRect" parent="HUD/MarginContainer/MainHeader/TopLeft/HealthContainer" unique_id=1689236685]
+layout_mode = 2
+texture = ExtResource("4_0jfsd")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/MarginContainer/MainHeader/TopLeft/HealthContainer" unique_id=853908545]
+layout_mode = 2
+nine_patch_stretch = true
+stretch_margin_left = 128
+stretch_margin_right = 128
+texture_under = ExtResource("5_ldkns")
+texture_progress = ExtResource("6_6fbpb")
+
+[node name="StatsGrid" type="HBoxContainer" parent="HUD/MarginContainer/MainHeader/TopLeft" unique_id=1421567460]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Weapon" type="HBoxContainer" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid" unique_id=1687292498]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Weapon" unique_id=1313569754]
+layout_mode = 2
+texture = ExtResource("4_gdx5x")
+
+[node name="Value" type="Label" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Weapon" unique_id=848016572]
+layout_mode = 2
+
+[node name="Armor" type="HBoxContainer" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid" unique_id=2138046991]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Armor" unique_id=545838302]
+layout_mode = 2
+texture = ExtResource("5_0jfsd")
+
+[node name="Value" type="Label" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Armor" unique_id=1934896666]
+layout_mode = 2
+
+[node name="Gold" type="HBoxContainer" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid" unique_id=987478119]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Gold" unique_id=329809365]
+layout_mode = 2
+texture = ExtResource("6_xyx7x")
+
+[node name="Value" type="Label" parent="HUD/MarginContainer/MainHeader/TopLeft/StatsGrid/Gold" unique_id=1869168887]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="HUD/MarginContainer/MainHeader" unique_id=1846103542]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopRight" type="VBoxContainer" parent="HUD/MarginContainer/MainHeader" unique_id=274873242]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer/MainHeader/TopRight" unique_id=1023562143]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="HUD/MarginContainer/MainHeader/TopRight/HBoxContainer" unique_id=1710800027]
+layout_mode = 2
+texture = ExtResource("8_xyx7x")
+
+[node name="QuestTitle" type="Label" parent="HUD/MarginContainer/MainHeader/TopRight/HBoxContainer" unique_id=2102978391]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="QuestDescLabel" type="Label" parent="HUD/MarginContainer/MainHeader/TopRight" unique_id=1528977964]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="Workbench" type="Control" parent="." unique_id=2112304212]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="Workbench" unique_id=362636641]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="CenterContainer" type="CenterContainer" parent="Workbench" unique_id=1082426228]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelBackground" type="NinePatchRect" parent="Workbench/CenterContainer" unique_id=413716633]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 2
+texture = ExtResource("11_uvlts")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="MarginContainer" type="MarginContainer" parent="Workbench/CenterContainer/PanelBackground" unique_id=715244424]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MainLayout" type="VBoxContainer" parent="Workbench/CenterContainer/PanelBackground/MarginContainer" unique_id=51812487]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout" unique_id=555156889]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0018550705, 0.00034471275, 0, 1)
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 32
+text = "WorkBench"
+horizontal_alignment = 1
+
+[node name="ItemList" type="VBoxContainer" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout" unique_id=1534483116]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="WeaponRow" type="HBoxContainer" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList" unique_id=1675076850]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow" unique_id=1848376729]
+layout_mode = 2
+texture = ExtResource("4_gdx5x")
+expand_mode = 2
+
+[node name="Details" type="VBoxContainer" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow" unique_id=1379547063]
+layout_mode = 2
+
+[node name="Level" type="Label" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow/Details" unique_id=2002923117]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 12
+
+[node name="Cost" type="Label" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow/Details" unique_id=506847279]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 12
+
+[node name="Spacer" type="Control" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow" unique_id=1909451082]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpgradeButton" type="Button" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow" unique_id=1721041881]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.40392157, 0.40392157, 0.40392157, 0.5019608)
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_4rc17")
+theme_override_styles/pressed = ExtResource("13_4rc17")
+theme_override_styles/hover = ExtResource("13_4rc17")
+theme_override_styles/disabled = ExtResource("13_4rc17")
+text = "Upgrade"
+
+[node name="ArmorRow" type="HBoxContainer" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList" unique_id=1681364961]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow" unique_id=139275656]
+layout_mode = 2
+texture = ExtResource("5_0jfsd")
+expand_mode = 2
+
+[node name="Details" type="VBoxContainer" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow" unique_id=94910881]
+layout_mode = 2
+
+[node name="Level" type="Label" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow/Details" unique_id=2124813705]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 12
+
+[node name="Cost" type="Label" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow/Details" unique_id=1197064450]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 12
+
+[node name="Spacer" type="Control" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow" unique_id=1818525750]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpgradeButton" type="Button" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow" unique_id=2092339757]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.4045106, 0.40451145, 0.40451077, 0.5019608)
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_4rc17")
+theme_override_styles/pressed = ExtResource("13_4rc17")
+theme_override_styles/hover = ExtResource("13_4rc17")
+theme_override_styles/disabled = ExtResource("13_4rc17")
+text = "Upgrade"
+
+[node name="Spacer" type="Control" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout" unique_id=1716258206]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ExitButton" type="Button" parent="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout" unique_id=821142416]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_styles/normal = ExtResource("13_4rc17")
+theme_override_styles/pressed = ExtResource("13_4rc17")
+theme_override_styles/hover = ExtResource("13_4rc17")
+theme_override_styles/disabled = ExtResource("13_4rc17")
+text = "Exit Workbench"
+
+[node name="PowerPlant" type="Control" parent="." unique_id=214410075]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="PowerPlant" unique_id=544457454]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="CenterContainer" type="CenterContainer" parent="PowerPlant" unique_id=874676571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelBackground" type="NinePatchRect" parent="PowerPlant/CenterContainer" unique_id=2103324953]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 2
+texture = ExtResource("11_uvlts")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="MarginContainer" type="MarginContainer" parent="PowerPlant/CenterContainer/PanelBackground" unique_id=1588419752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MainLayout" type="VBoxContainer" parent="PowerPlant/CenterContainer/PanelBackground/MarginContainer" unique_id=60145921]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="PowerPlant/CenterContainer/PanelBackground/MarginContainer/MainLayout" unique_id=1471957316]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0018550705, 0.00034471275, 0, 1)
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 32
+text = "ControlPanel"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="PowerPlant/CenterContainer/PanelBackground/MarginContainer/MainLayout" unique_id=429964514]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="PowerPlant/CenterContainer/PanelBackground/MarginContainer/MainLayout" unique_id=55255000]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ExitButton" type="Button" parent="PowerPlant/CenterContainer/PanelBackground/MarginContainer/MainLayout" unique_id=582819334]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_styles/normal = ExtResource("13_4rc17")
+theme_override_styles/pressed = ExtResource("13_4rc17")
+theme_override_styles/hover = ExtResource("13_4rc17")
+theme_override_styles/disabled = ExtResource("13_4rc17")
+text = "Ok"
+
+[node name="LoadMenu" type="Control" parent="." unique_id=1552593133]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="LoadMenu" unique_id=1925870770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="CenterContainer" type="CenterContainer" parent="LoadMenu" unique_id=1126398542]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="LoadMenu/CenterContainer" unique_id=392854307]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="LoadMenu/CenterContainer/PanelContainer" unique_id=1123760380]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LoadMenu/CenterContainer/PanelContainer/MarginContainer" unique_id=287656999]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="LoadMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2068621091]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 24
+text = "select a save"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="LoadMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=107885430]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LoadMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1640975726]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ExitButton" type="TextureButton" parent="LoadMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=28180546]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_v3wst")
+
+[node name="Label" type="Label" parent="LoadMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ExitButton" unique_id=870371257]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+text = "Close"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" type="Control" parent="." unique_id=930344995]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="PauseMenu" unique_id=1618866209]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="CenterContainer" type="CenterContainer" parent="PauseMenu" unique_id=76659438]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/CenterContainer" unique_id=1202657301]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="PauseTitle" type="Label" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=2074638582]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+theme_override_font_sizes/font_size = 50
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="TextureButton" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1088892971]
+layout_mode = 2
+texture_normal = ExtResource("3_v3wst")
+
+[node name="Label" type="Label" parent="PauseMenu/CenterContainer/VBoxContainer/ResumeButton" unique_id=461145421]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+text = "Resume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SaveButton" type="TextureButton" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1760697222]
+layout_mode = 2
+texture_normal = ExtResource("3_v3wst")
+
+[node name="Label" type="Label" parent="PauseMenu/CenterContainer/VBoxContainer/SaveButton" unique_id=1967107468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+text = "Save game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="TextureButton" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=2136663957]
+layout_mode = 2
+texture_normal = ExtResource("3_v3wst")
+
+[node name="Label" type="Label" parent="PauseMenu/CenterContainer/VBoxContainer/ExitButton" unique_id=648083836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_2xu6a")
+text = "Exit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="StartMenu/CenterContainer/VBoxContainer/StartButton" to="." method="OnStartButtonDown"]
+[connection signal="button_up" from="StartMenu/CenterContainer/VBoxContainer/StartButton" to="." method="OnStartButtonUp"]
+[connection signal="pressed" from="StartMenu/CenterContainer/VBoxContainer/StartButton" to="." method="OnStartButtonPressed"]
+[connection signal="button_down" from="StartMenu/CenterContainer/VBoxContainer/LoadButton" to="." method="OnLoadButtonDown"]
+[connection signal="button_up" from="StartMenu/CenterContainer/VBoxContainer/LoadButton" to="." method="OnLoadButtonUp"]
+[connection signal="pressed" from="StartMenu/CenterContainer/VBoxContainer/LoadButton" to="." method="OnloadMenuRequested"]
+[connection signal="button_down" from="StartMenu/CenterContainer/VBoxContainer/ExitButton" to="." method="OnExitButtonDown"]
+[connection signal="button_up" from="StartMenu/CenterContainer/VBoxContainer/ExitButton" to="." method="OnExitButtonUp"]
+[connection signal="pressed" from="StartMenu/CenterContainer/VBoxContainer/ExitButton" to="." method="OnExitButtonPressed"]
+[connection signal="pressed" from="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/WeaponRow/UpgradeButton" to="." method="OnUpgradeWeaponPressed"]
+[connection signal="pressed" from="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ItemList/ArmorRow/UpgradeButton" to="." method="OnUpgradeArmorPressed"]
+[connection signal="pressed" from="Workbench/CenterContainer/PanelBackground/MarginContainer/MainLayout/ExitButton" to="." method="OnCloseWorkbenchPressed"]
+[connection signal="pressed" from="PowerPlant/CenterContainer/PanelBackground/MarginContainer/MainLayout/ExitButton" to="." method="OnClosePowerPlantPressed"]
+[connection signal="pressed" from="LoadMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ExitButton" to="." method="OnCloseLoadMenuPressed"]
+[connection signal="button_down" from="PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="." method="OnResumeButtonDown"]
+[connection signal="button_up" from="PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="." method="OnResumeButtonUp"]
+[connection signal="pressed" from="PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="." method="OnResumeButtonPressed"]
+[connection signal="pressed" from="PauseMenu/CenterContainer/VBoxContainer/SaveButton" to="." method="OnSaveMenuRequested"]
+[connection signal="button_down" from="PauseMenu/CenterContainer/VBoxContainer/ExitButton" to="." method="OnPauseExitButtonDown"]
+[connection signal="button_up" from="PauseMenu/CenterContainer/VBoxContainer/ExitButton" to="." method="OnPauseExitButtonUp"]
+[connection signal="pressed" from="PauseMenu/CenterContainer/VBoxContainer/ExitButton" to="." method="OnExitButtonPressed"]

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dkarb2n86f103"]
+
+[ext_resource type="Texture2D" uid="uid://hmjmk0ldgk7i" path="res://Assets/kenney_ui-pack-adventure/Spritesheet/spritesheet-default.png" id="1_dvpo6"]
+
+[resource]
+atlas = ExtResource("1_dvpo6")
+region = Rect2(384, 384, 64, 64)
