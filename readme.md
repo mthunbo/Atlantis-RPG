@@ -1,6 +1,6 @@
 # Atlantis: The Sunken Power
 
-A small Action-RPG / Exploration hybrid built in 2 weeks as a hobby project.
+A small Action-RPG / Exploration hybrid built in 2 weeks as a school project, with plans to continue and expand upon as a hobby project.
 
 ## 🌊 The Premise
 
